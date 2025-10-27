@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website - Premium Fashion Store</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span data-i18n="siteName">Website</span>
+                </div>
+                <div class="header-controls">
+                    <div class="language-selector">
+                        <i class="fas fa-globe"></i>
+                        <select id="languageSelect">
+                            <option value="en">English</option>
+                            <option value="ru">Русский</option>
+                            <option value="az">Azərbaycanca</option>
+                            <option value="de">Deutsch</option>
+                            <option value="fr">Français</option>
+                            <option value="es">Español</option>
+                            <option value="it">Italiano</option>
+                            <option value="tr">Türkçe</option>
+                            <option value="ar">العربية</option>
+                            <option value="zh">中文</option>
+                        </select>
+                    </div>
+                    <div class="currency-selector">
+                        <i class="fas fa-coins"></i>
+                        <select id="currencySelect">
+                            <option value="EUR">EUR (€)</option>
+                            <option value="USD">USD ($)</option>
+                            <option value="GBP">GBP (£)</option>
+                            <option value="AZN">AZN (₼)</option>
+                            <option value="RUB">RUB (₽)</option>
+                            <option value="TRY">TRY (₺)</option>
+                            <option value="CNY">CNY (¥)</option>
+                        </select>
+                    </div>
+                    <button class="icon-btn" id="profileBtn" title="Profile">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <button class="icon-btn" id="favoritesBtn" title="Favorites">
+                        <i class="fas fa-heart"></i>
+                        <span class="badge" id="favoritesBadge">0</span>
+                    </button>
+                    <button class="icon-btn" id="cartBtn" title="Cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge" id="cartBadge">0</span>
+                    </button>
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="#" data-category="all" class="nav-link active" data-i18n="navAll">All</a>
+                <a href="#" data-category="men" class="nav-link" data-i18n="navMen">Men</a>
+                <a href="#" data-category="women" class="nav-link" data-i18n="navWomen">Women</a>
+                <a href="#" data-category="kids" class="nav-link" data-i18n="navKids">Kids</a>
+                <a href="#" data-category="accessories" class="nav-link" data-i18n="navAccessories">Accessories</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 data-i18n="heroTitle">Premium Fashion Collection</h1>
+            <p data-i18n="heroSubtitle">Discover European Quality, Shop Worldwide</p>
+            <button class="btn btn-primary" data-i18n="heroButton">Shop Now</button>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="container">
+            <h2 data-i18n="productsTitle">Our Collection</h2>
+            <div class="search-bar">
+                <input type="text" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="Search products...">
+                <i class="fas fa-search"></i>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-modal="profile">&times;</span>
+            <h2 data-i18n="profileTitle">User Profile</h2>
+            <div id="profileContent">
+                <div id="loginForm">
+                    <h3 data-i18n="loginTitle">Sign In</h3>
+                    <input type="email" id="loginEmail" data-i18n-placeholder="emailPlaceholder" placeholder="Email">
+                    <input type="password" id="loginPassword" data-i18n-placeholder="passwordPlaceholder" placeholder="Password">
+                    <button class="btn btn-primary" id="loginBtn" data-i18n="loginButton">Sign In</button>
+                    <button class="btn btn-secondary" id="showRegisterBtn" data-i18n="registerButton">Create Account</button>
+                </div>
+                <div id="registerForm" style="display: none;">
+                    <h3 data-i18n="registerTitle">Create Account</h3>
+                    <input type="text" id="registerName" data-i18n-placeholder="namePlaceholder" placeholder="Full Name">
+                    <input type="email" id="registerEmail" data-i18n-placeholder="emailPlaceholder" placeholder="Email">
+                    <input type="password" id="registerPassword" data-i18n-placeholder="passwordPlaceholder" placeholder="Password">
+                    <button class="btn btn-primary" id="registerBtn" data-i18n="registerSubmit">Register</button>
+                    <button class="btn btn-secondary" id="showLoginBtn" data-i18n="backToLogin">Back to Login</button>
+                </div>
+                <div id="profileInfo" style="display: none;">
+                    <div class="profile-details">
+                        <i class="fas fa-user-circle profile-avatar"></i>
+                        <h3 id="userName"></h3>
+                        <p id="userEmail"></p>
+                    </div>
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <i class="fas fa-shopping-bag"></i>
+                            <span data-i18n="ordersLabel">Orders:</span>
+                            <strong id="userOrders">0</strong>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-heart"></i>
+                            <span data-i18n="favoritesLabel">Favorites:</span>
+                            <strong id="userFavorites">0</strong>
+                        </div>
+                    </div>
+                    <button class="btn btn-danger" id="logoutBtn" data-i18n="logoutButton">Logout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Favorites Modal -->
+    <div id="favoritesModal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-modal="favorites">&times;</span>
+            <h2 data-i18n="favoritesTitle">My Favorites</h2>
+            <div id="favoritesList" class="favorites-list">
+                <!-- Favorites will be dynamically loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-modal="cart">&times;</span>
+            <h2 data-i18n="cartTitle">Shopping Cart</h2>
+            <div id="cartItems" class="cart-items">
+                <!-- Cart items will be dynamically loaded here -->
+            </div>
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span data-i18n="subtotalLabel">Subtotal:</span>
+                    <span id="cartSubtotal">€0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span data-i18n="shippingLabel">Shipping:</span>
+                    <span id="cartShipping">€0.00</span>
+                </div>
+                <div class="summary-row total">
+                    <span data-i18n="totalLabel">Total:</span>
+                    <span id="cartTotal">€0.00</span>
+                </div>
+                <button class="btn btn-primary btn-block" id="checkoutBtn" data-i18n="checkoutButton">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-modal="checkout">&times;</span>
+            <h2 data-i18n="checkoutTitle">Checkout</h2>
+            <div class="checkout-form">
+                <h3 data-i18n="shippingInfo">Shipping Information</h3>
+                <input type="text" id="checkoutName" data-i18n-placeholder="namePlaceholder" placeholder="Full Name">
+                <input type="text" id="checkoutAddress" data-i18n-placeholder="addressPlaceholder" placeholder="Address">
+                <input type="text" id="checkoutCity" data-i18n-placeholder="cityPlaceholder" placeholder="City">
+                <input type="text" id="checkoutCountry" data-i18n-placeholder="countryPlaceholder" placeholder="Country">
+                <input type="text" id="checkoutZip" data-i18n-placeholder="zipPlaceholder" placeholder="Zip Code">
+                
+                <h3 data-i18n="paymentInfo">Payment Information</h3>
+                <div class="payment-methods">
+                    <button class="payment-method" data-method="card">
+                        <i class="fas fa-credit-card"></i>
+                        <span data-i18n="creditCard">Credit Card</span>
+                    </button>
+                    <button class="payment-method" data-method="paypal">
+                        <i class="fab fa-paypal"></i>
+                        <span>PayPal</span>
+                    </button>
+                    <button class="payment-method" data-method="crypto">
+                        <i class="fab fa-bitcoin"></i>
+                        <span data-i18n="crypto">Cryptocurrency</span>
+                    </button>
+                </div>
+                <div id="cardPaymentForm" class="payment-form">
+                    <input type="text" id="cardNumber" data-i18n-placeholder="cardNumber" placeholder="Card Number">
+                    <div class="form-row">
+                        <input type="text" id="cardExpiry" data-i18n-placeholder="expiry" placeholder="MM/YY">
+                        <input type="text" id="cardCVV" data-i18n-placeholder="cvv" placeholder="CVV">
+                    </div>
+                </div>
+                <div class="checkout-total">
+                    <span data-i18n="totalLabel">Total:</span>
+                    <span id="checkoutTotal">€0.00</span>
+                </div>
+                <button class="btn btn-primary btn-block" id="placeOrderBtn" data-i18n="placeOrder">Place Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content modal-large">
+            <span class="close" data-modal="product">&times;</span>
+            <div id="productDetail">
+                <!-- Product details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <script src="translations.js"></script>
+    <script src="products.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
